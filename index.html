@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passage — Travel Abroad Checklist for Families</title>
+<meta name="description" content="A free, private travel abroad checklist for families. Curated U.S. government resources and country-specific guidance.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230B2545'/%3E%3Cpath d='M50 28 L65 50 L50 60 L35 50 Z M50 60 L50 72' stroke='%23FFF8ED' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: linear-gradient(180deg, #FFF8ED 0%, #F5EDD8 100%); color: #2A2520; line-height: 1.6; font-weight: 300; min-height: 100vh; }
+  .container { max-width: 920px; margin: 0 auto; padding: 48px 32px; }
+
+  /* WELCOME BANNER */
+  .welcome-banner { background: linear-gradient(135deg, #0B2545 0%, #143668 100%); color: #FFF8ED; padding: 20px 24px; border-radius: 14px; margin-bottom: 32px; display: flex; align-items: center; gap: 20px; box-shadow: 0 4px 20px rgba(11, 37, 69, 0.18); animation: slideDown 0.4s ease-out; }
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+  .welcome-icon { width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 248, 237, 0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 20px; }
+  .welcome-content { flex: 1; }
+  .welcome-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  .welcome-text { font-size: 14px; color: rgba(255, 248, 237, 0.9); line-height: 1.5; }
+  .welcome-dismiss { background: #FFF8ED; color: #0B2545; border: none; padding: 10px 20px; border-radius: 100px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; cursor: pointer; flex-shrink: 0; font-family: inherit; transition: all 0.2s; }
+  .welcome-dismiss:hover { background: #E8A94A; color: #0B2545; }
+
+  /* MASTHEAD */
+  .masthead { text-align: center; padding-bottom: 36px; margin-bottom: 40px; position: relative; }
+  .masthead::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 160px; height: 2px; background: linear-gradient(90deg, transparent, #A06B3A, transparent); }
+  .eyebrow { font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: #A06B3A; margin-bottom: 16px; font-weight: 500; }
+  .brand { font-family: 'Cormorant Garamond', serif; font-size: 68px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; margin-bottom: 14px; color: #0B2545; }
+  .tagline { font-size: 18px; font-style: italic; color: #5A4F45; font-family: 'Cormorant Garamond', serif; }
+  .issue-line { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: #C65D3F; margin-top: 18px; font-weight: 500; }
+
+  /* NAV */
+  .nav-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 56px; background: #FFFFFF; border: 1px solid #E5DAC2; border-radius: 100px; padding: 6px; max-width: 500px; margin-left: auto; margin-right: auto; box-shadow: 0 2px 20px rgba(160, 107, 58, 0.06); }
+  .nav-tab { flex: 1; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #7A6A5A; cursor: pointer; padding: 12px 20px; border-radius: 100px; transition: all 0.2s; font-weight: 500; background: transparent; border: none; font-family: inherit; }
+  .nav-tab:hover { color: #0B2545; background: #FFF8ED; }
+  .nav-tab.active { background: #0B2545; color: #FFF8ED; }
+
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.3s; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .section-header { text-align: center; margin-bottom: 40px; }
+  .section-eyebrow { font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: #C65D3F; margin-bottom: 12px; font-weight: 500; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 16px; line-height: 1.2; color: #0B2545; }
+  .section-dek { font-size: 18px; color: #5A4F45; max-width: 520px; margin: 0 auto; font-family: 'Cormorant Garamond', serif; font-style: italic; }
+  .setup-card { background: #FFFFFF; padding: 40px; border-radius: 16px; margin-bottom: 48px; box-shadow: 0 4px 30px rgba(160, 107, 58, 0.08); border: 1px solid #EDE2CB; }
+  .setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .field label { display: block; font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: #A06B3A; margin-bottom: 10px; font-weight: 600; }
+  .field select, .field input { width: 100%; padding: 14px 16px; border: 1.5px solid #E5DAC2; border-radius: 10px; background: #FFF8ED; font-size: 15px; font-family: inherit; color: #2A2520; transition: all 0.2s; cursor: pointer; }
+  .field select:hover, .field input:hover { border-color: #A06B3A; }
+  .field select:focus, .field input:focus { outline: none; border-color: #0B2545; background: #FFFFFF; box-shadow: 0 0 0 4px rgba(11, 37, 69, 0.1); }
+
+  /* OTHER BANNER */
+  .other-banner { background: linear-gradient(135deg, #FFF4D6 0%, #FFE8A8 100%); border: 1.5px solid #E8A94A; border-radius: 14px; padding: 24px 28px; margin-bottom: 40px; display: none; }
+  .other-banner.show { display: block; animation: fadeIn 0.3s; }
+  .other-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: #0B2545; font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+  .other-title::before { content: '◆'; color: #C65D3F; font-size: 14px; }
+  .other-desc { font-size: 14px; color: #5A4F45; line-height: 1.6; margin-bottom: 16px; }
+  .other-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .other-link { background: #FFFFFF; border: 1px solid #E5DAC2; border-radius: 10px; padding: 14px 16px; text-decoration: none; color: #0B2545; font-size: 13px; font-weight: 500; text-align: center; transition: all 0.2s; display: block; }
+  .other-link:hover { background: #0B2545; color: #FFF8ED; border-color: #0B2545; transform: translateY(-1px); }
+  .other-link-label { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: #A06B3A; font-weight: 600; margin-bottom: 4px; display: block; }
+  .other-link:hover .other-link-label { color: #E8A94A; }
+
+  .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 48px; position: relative; }
+  .timeline::before { content: ''; position: absolute; top: 28px; left: 10%; right: 10%; height: 2px; background: #E5DAC2; z-index: 0; }
+  .stage { text-align: center; position: relative; z-index: 1; cursor: pointer; transition: all 0.2s; background: none; border: none; font-family: inherit; padding: 0; }
+  .stage-num { width: 56px; height: 56px; border-radius: 50%; background: #FFF8ED; border: 2px solid #E5DAC2; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; font-family: 'Cormorant Garamond', serif; font-size: 22px; color: #A06B3A; transition: all 0.25s; font-weight: 600; position: relative; }
+  .stage:hover .stage-num { border-color: #A06B3A; transform: translateY(-2px); }
+  .stage.active .stage-num { background: #0B2545; color: #FFF8ED; border-color: #0B2545; box-shadow: 0 4px 16px rgba(11, 37, 69, 0.25); }
+  .stage.done .stage-num { background: #7A8450; color: #FFFFFF; border-color: #7A8450; }
+  .stage.done .stage-num::after { content: '✓'; position: absolute; right: -4px; top: -4px; background: #C65D3F; color: #FFFFFF; width: 20px; height: 20px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; font-family: 'Inter', sans-serif; font-weight: 600; border: 2px solid #FFF8ED; }
+  .stage-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; color: #5A4F45; }
+  .stage.active .stage-label { color: #0B2545; }
+  .stage-when { font-size: 13px; color: #A06B3A; margin-top: 4px; font-style: italic; font-family: 'Cormorant Garamond', serif; }
+
+  .progress { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, #0B2545 0%, #143668 100%); padding: 24px 32px; border-radius: 16px; margin-bottom: 14px; color: #FFF8ED; }
+  .progress-block { display: flex; flex-direction: column; }
+  .progress-label { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255, 248, 237, 0.7); font-weight: 500; margin-bottom: 4px; }
+  .progress-stat { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 500; color: #FFF8ED; }
+  .progress-bar-wrap { flex: 1; margin: 0 28px; height: 6px; background: rgba(255, 248, 237, 0.15); border-radius: 100px; overflow: hidden; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, #E8A94A, #C65D3F); border-radius: 100px; transition: width 0.5s ease-out; }
+  .auto-save-note { text-align: center; font-size: 14px; color: #A06B3A; font-style: italic; font-family: 'Cormorant Garamond', serif; margin-bottom: 40px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .auto-save-note::before { content: '●'; color: #7A8450; font-size: 10px; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  .checklist-section { margin-bottom: 32px; }
+  .chapter-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid #0B2545; }
+  .chapter-num { font-family: 'Cormorant Garamond', serif; font-size: 48px; color: #C65D3F; line-height: 1; font-weight: 600; }
+  .chapter-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; color: #0B2545; }
+  .chapter-meta { margin-left: auto; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #A06B3A; font-weight: 600; }
+  .check-item { display: flex; gap: 18px; padding: 18px 16px; border-radius: 10px; align-items: flex-start; cursor: pointer; transition: all 0.15s; background: #FFFFFF; border: 1px solid #EDE2CB; margin-bottom: 8px; }
+  .check-item:hover { border-color: #A06B3A; transform: translateX(2px); box-shadow: 0 2px 12px rgba(160, 107, 58, 0.08); }
+  .check-item.checked { background: #F5EDD8; border-color: #E5DAC2; }
+  .check-box { width: 24px; height: 24px; border: 2px solid #A06B3A; border-radius: 6px; background: #FFFFFF; flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .check-item.checked .check-box { background: #7A8450; border-color: #7A8450; }
+  .check-item.checked .check-box::after { content: '✓'; color: #FFFFFF; font-size: 15px; font-weight: 700; }
+  .check-content { flex: 1; }
+  .check-title { font-size: 15px; font-weight: 500; margin-bottom: 4px; color: #2A2520; }
+  .check-item.checked .check-title { text-decoration: line-through; color: #8B8070; }
+  .check-note { font-size: 15px; color: #5A4F45; line-height: 1.6; font-style: italic; font-family: 'Cormorant Garamond', serif; margin-top: 2px; }
+  .check-link { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #0B2545; margin-top: 10px; display: inline-block; font-weight: 600; text-decoration: none; padding: 6px 10px; background: #FFF8ED; border-radius: 6px; border: 1px solid #E5DAC2; transition: all 0.2s; }
+  .check-link:hover { background: #0B2545; color: #FFF8ED; border-color: #0B2545; }
+
+  .feature-quote { text-align: center; padding: 56px 32px; margin: 56px 0; background: #FFFFFF; border-radius: 16px; position: relative; overflow: hidden; border: 1px solid #EDE2CB; }
+  .feature-quote::before { content: '\201C'; position: absolute; top: -20px; left: 40px; font-family: 'Cormorant Garamond', serif; font-size: 200px; color: #F5EDD8; line-height: 1; font-weight: 700; }
+  .feature-quote::after { content: '\201D'; position: absolute; bottom: -100px; right: 40px; font-family: 'Cormorant Garamond', serif; font-size: 200px; color: #F5EDD8; line-height: 1; font-weight: 700; }
+  .feature-quote blockquote { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; font-style: italic; line-height: 1.4; max-width: 640px; margin: 0 auto; color: #0B2545; position: relative; z-index: 1; }
+  .feature-attribution { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: #C65D3F; margin-top: 20px; font-weight: 600; position: relative; z-index: 1; }
+
+  .resources-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 40px; }
+  .resource-card { background: #FFFFFF; border: 1px solid #EDE2CB; border-radius: 16px; padding: 32px; transition: all 0.25s; position: relative; overflow: hidden; }
+  .resource-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+  .resource-card:nth-child(1)::before { background: #0B2545; }
+  .resource-card:nth-child(2)::before { background: #C65D3F; }
+  .resource-card:nth-child(3)::before { background: #7A8450; }
+  .resource-card:nth-child(4)::before { background: #A06B3A; }
+  .resource-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(160, 107, 58, 0.12); }
+  .resource-label { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: #A06B3A; margin-bottom: 14px; font-weight: 600; }
+  .resource-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 500; margin-bottom: 10px; color: #0B2545; }
+  .resource-desc { font-size: 14px; color: #5A4F45; margin-bottom: 20px; line-height: 1.6; }
+  .resource-links { display: flex; flex-direction: column; gap: 2px; }
+  .resource-link { font-size: 14px; color: #2A2520; text-decoration: none; padding: 10px 0; border-bottom: 1px solid #EDE2CB; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s; cursor: pointer; }
+  .resource-link:hover { color: #0B2545; padding-left: 6px; }
+  .resource-link:last-child { border-bottom: none; }
+  .resource-link::after { content: '→'; color: #C65D3F; transition: transform 0.2s; }
+  .resource-link:hover::after { transform: translateX(4px); }
+
+  /* MY TRIP */
+  .save-info-box { background: linear-gradient(135deg, #FFF8ED 0%, #F5EDD8 100%); border: 1px solid #E5DAC2; border-radius: 14px; padding: 24px 28px; margin-bottom: 32px; display: flex; gap: 18px; align-items: flex-start; }
+  .save-info-icon { width: 40px; height: 40px; border-radius: 50%; background: #7A8450; color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; font-weight: 700; }
+  .save-info-content { flex: 1; }
+  .save-info-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: #0B2545; margin-bottom: 6px; }
+  .save-info-text { font-size: 14px; color: #5A4F45; line-height: 1.6; }
+  .trip-summary { background: #FFFFFF; border-radius: 16px; padding: 40px; border: 1px solid #EDE2CB; margin-bottom: 32px; }
+  .trip-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid #EDE2CB; gap: 20px; }
+  .trip-row:last-child { border-bottom: none; }
+  .trip-label { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: #A06B3A; font-weight: 600; }
+  .trip-value { font-size: 20px; color: #2A2520; font-family: 'Cormorant Garamond', serif; font-weight: 500; text-align: right; }
+
+  /* BACKUP */
+  .backup-section { background: #FFFFFF; border: 1px solid #EDE2CB; border-radius: 16px; padding: 36px; margin-bottom: 32px; }
+  .backup-header { text-align: center; margin-bottom: 24px; }
+  .backup-eyebrow { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: #A06B3A; margin-bottom: 10px; font-weight: 600; }
+  .backup-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: #0B2545; margin-bottom: 10px; font-weight: 500; }
+  .backup-desc { font-size: 14px; color: #5A4F45; max-width: 500px; margin: 0 auto; line-height: 1.6; }
+  .backup-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .backup-btn { background: #FFF8ED; color: #0B2545; border: 1.5px solid #E5DAC2; padding: 18px 24px; border-radius: 12px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .backup-btn:hover { border-color: #0B2545; background: #0B2545; color: #FFF8ED; transform: translateY(-1px); }
+  .backup-btn svg { width: 16px; height: 16px; }
+  .backup-fineprint { font-size: 14px; color: #8B8070; text-align: center; margin-top: 18px; font-style: italic; font-family: 'Cormorant Garamond', serif; }
+  .reset-btn { background: #C65D3F; color: #FFFFFF; border: none; padding: 14px 28px; border-radius: 100px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+  .reset-btn:hover { background: #B04A2E; transform: translateY(-1px); }
+
+  /* SAVE INDICATOR */
+  .save-indicator { position: fixed; bottom: 24px; right: 24px; background: #7A8450; color: #FFFFFF; padding: 14px 22px; border-radius: 100px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; opacity: 0; transform: translateY(10px); transition: all 0.3s ease; z-index: 100; box-shadow: 0 6px 20px rgba(122, 132, 80, 0.35); pointer-events: none; }
+  .save-indicator.show { opacity: 1; transform: translateY(0); }
+
+  .footer { text-align: center; padding-top: 48px; margin-top: 64px; position: relative; }
+  .footer::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 160px; height: 2px; background: linear-gradient(90deg, transparent, #A06B3A, transparent); }
+  .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 36px; margin-bottom: 12px; font-weight: 500; color: #0B2545; }
+  .footer-text { font-size: 15px; color: #5A4F45; line-height: 1.7; max-width: 520px; margin: 0 auto; font-style: italic; font-family: 'Cormorant Garamond', serif; }
+  .footer-meta { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: #C65D3F; margin-top: 24px; font-weight: 600; }
+
+  @media (max-width: 720px) {
+    .container { padding: 32px 20px; }
+    .brand { font-size: 48px; }
+    .section-title { font-size: 30px; }
+    .setup-grid { grid-template-columns: 1fr; }
+    .resources-grid { grid-template-columns: 1fr; }
+    .timeline { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .timeline::before { display: none; }
+    .nav-tabs { max-width: 100%; }
+    .nav-tab { font-size: 10px; padding: 10px 8px; letter-spacing: 0.1em; }
+    .progress { flex-direction: column; gap: 16px; padding: 20px; text-align: center; }
+    .progress-bar-wrap { width: 100%; margin: 8px 0; }
+    .feature-quote blockquote { font-size: 22px; }
+    .chapter-head { flex-wrap: wrap; }
+    .chapter-meta { margin-left: 0; width: 100%; margin-top: 8px; }
+    .other-links { grid-template-columns: 1fr; }
+    .welcome-banner { flex-direction: column; text-align: center; }
+    .welcome-icon { margin: 0 auto; }
+    .backup-buttons { grid-template-columns: 1fr; }
+    .save-info-box { flex-direction: column; text-align: center; }
+    .save-info-icon { margin: 0 auto; }
+    .trip-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .trip-value { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="welcome-banner" id="welcome-banner" style="display:none;">
+    <div class="welcome-icon">✈</div>
+    <div class="welcome-content">
+      <div class="welcome-title">Welcome aboard</div>
+      <div class="welcome-text">Your progress saves automatically in this browser as you go. Close the tab and return anytime — your trip will be waiting right where you left it.</div>
+    </div>
+    <button class="welcome-dismiss" id="welcome-dismiss">Got it</button>
+  </div>
+
+  <div class="masthead">
+    <div class="eyebrow">The Traveler's Companion</div>
+    <h1 class="brand">Passage</h1>
+    <p class="tagline">A considered approach to traveling abroad, for families.</p>
+    <div class="issue-line">Volume I · The Essential Checklist</div>
+  </div>
+
+  <nav class="nav-tabs">
+    <button class="nav-tab active" data-view="checklist">The Checklist</button>
+    <button class="nav-tab" data-view="resources">Resources</button>
+    <button class="nav-tab" data-view="trip">My Trip</button>
+  </nav>
+
+  <div class="view active" id="view-checklist">
+    <div class="section-header">
+      <div class="section-eyebrow">Chapter One</div>
+      <h2 class="section-title">Your Journey, Outlined</h2>
+      <p class="section-dek">Tell us a little about where you're headed. We'll tailor the checklist to your family's itinerary.</p>
+    </div>
+
+    <div class="setup-card">
+      <div class="setup-grid">
+        <div class="field">
+          <label>Destination</label>
+          <select id="destination">
+            <option value="australia">Australia</option>
+            <option value="costa-rica">Costa Rica</option>
+            <option value="france">France</option>
+            <option value="germany">Germany</option>
+            <option value="greece">Greece</option>
+            <option value="ireland">Ireland</option>
+            <option value="italy">Italy</option>
+            <option value="japan" selected>Japan</option>
+            <option value="mexico">Mexico</option>
+            <option value="portugal">Portugal</option>
+            <option value="singapore">Singapore</option>
+            <option value="spain">Spain</option>
+            <option value="thailand">Thailand</option>
+            <option value="uk">United Kingdom</option>
+            <option disabled>─────────────</option>
+            <option value="other">Other country (general guidance)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Departure Date</label>
+          <input type="date" id="depart-date">
+        </div>
+        <div class="field">
+          <label>Length of Trip</label>
+          <select id="trip-length">
+            <option>Under 1 week</option>
+            <option selected>1–2 weeks</option>
+            <option>2–4 weeks</option>
+            <option>Over a month</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Family Size</label>
+          <select id="family-size">
+            <option>2 adults</option>
+            <option selected>2 adults, 2 children</option>
+            <option>2 adults, 3+ children</option>
+            <option>Single parent + children</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="other-banner" id="other-banner">
+      <div class="other-title">Traveling somewhere not listed?</div>
+      <div class="other-desc">No problem. The checklist below still works with generic international guidance. For visa requirements, vaccines, currency, and plug types specific to your destination, use these authoritative sources:</div>
+      <div class="other-links">
+        <a class="other-link" href="https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html" target="_blank" rel="noopener"><span class="other-link-label">U.S. Government</span>State Department Advisories</a>
+        <a class="other-link" href="https://wwwnc.cdc.gov/travel/destinations/list" target="_blank" rel="noopener"><span class="other-link-label">Health</span>CDC Destination Health</a>
+        <a class="other-link" href="https://www.usembassy.gov/" target="_blank" rel="noopener"><span class="other-link-label">Local Help</span>U.S. Embassy Locator</a>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <div class="section-eyebrow">Chapter Two</div>
+      <h2 class="section-title">The Stages of Preparation</h2>
+      <p class="section-dek">A thoughtful timeline, from first thought to final boarding. Click a stage to see its tasks.</p>
+    </div>
+
+    <div class="timeline">
+      <button class="stage active" data-stage="1"><div class="stage-num">I</div><div class="stage-label">Foundations</div><div class="stage-when">3+ months out</div></button>
+      <button class="stage" data-stage="2"><div class="stage-num">II</div><div class="stage-label">The Details</div><div class="stage-when">1 month out</div></button>
+      <button class="stage" data-stage="3"><div class="stage-num">III</div><div class="stage-label">Final Touches</div><div class="stage-when">1 week out</div></button>
+      <button class="stage" data-stage="4"><div class="stage-num">IV</div><div class="stage-label">Departure</div><div class="stage-when">The day itself</div></button>
+    </div>
+
+    <div class="progress">
+      <div class="progress-block">
+        <div class="progress-label">Your Progress</div>
+        <div class="progress-stat" id="progress-count">0 of 0</div>
+      </div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar" style="width: 0%"></div></div>
+      <div class="progress-block" style="text-align: right;">
+        <div class="progress-label">Days Until Departure</div>
+        <div class="progress-stat" id="days-until">—</div>
+      </div>
+    </div>
+
+    <div class="auto-save-note">Auto-saved to your browser</div>
+    <div class="checklist-section" id="checklist-container"></div>
+
+    <div class="feature-quote">
+      <blockquote>The real voyage of discovery consists not in seeking new landscapes, but in having new eyes.</blockquote>
+      <div class="feature-attribution">Marcel Proust</div>
+    </div>
+  </div>
+
+  <div class="view" id="view-resources">
+    <div class="section-header">
+      <div class="section-eyebrow">Chapter Three</div>
+      <h2 class="section-title">A Curated Directory</h2>
+      <p class="section-dek">Essential resources, organized for the thoughtful traveler. Every link opens an authoritative source.</p>
+    </div>
+    <div class="resources-grid">
+      <div class="resource-card">
+        <div class="resource-label">No. 01 · Government</div>
+        <h3 class="resource-title">Official Channels</h3>
+        <p class="resource-desc">Authoritative information on advisories, passports, and enrollment programs for Americans abroad.</p>
+        <div class="resource-links">
+          <a class="resource-link" href="https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html" target="_blank" rel="noopener">State Department Travel Advisories</a>
+          <a class="resource-link" href="https://step.state.gov/" target="_blank" rel="noopener">Smart Traveler Enrollment (STEP)</a>
+          <a class="resource-link" href="https://www.usembassy.gov/" target="_blank" rel="noopener">U.S. Embassy Locator</a>
+          <a class="resource-link" href="https://travel.state.gov/content/travel/en/passports.html" target="_blank" rel="noopener">Passport Services</a>
+        </div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-label">No. 02 · Health & Safety</div>
+        <h3 class="resource-title">Well-Being Abroad</h3>
+        <p class="resource-desc">Medical recommendations, insurance comparisons, and emergency contacts for when matters turn serious.</p>
+        <div class="resource-links">
+          <a class="resource-link" href="https://wwwnc.cdc.gov/travel/destinations/list" target="_blank" rel="noopener">CDC Destination Health</a>
+          <a class="resource-link" href="https://www.squaremouth.com/" target="_blank" rel="noopener">Travel Insurance Comparison</a>
+          <a class="resource-link" href="https://www.internationalsos.com/" target="_blank" rel="noopener">International SOS</a>
+          <a class="resource-link" href="https://www.cdc.gov/niosh/topics/travel/emergency.html" target="_blank" rel="noopener">Global Emergency Numbers</a>
+        </div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-label">No. 03 · Practical Matters</div>
+        <h3 class="resource-title">Everyday Essentials</h3>
+        <p class="resource-desc">The small details that transform a trip from stressful to seamless.</p>
+        <div class="resource-links">
+          <a class="resource-link" href="https://www.xe.com/currencyconverter/" target="_blank" rel="noopener">XE Currency Converter</a>
+          <a class="resource-link" href="https://www.power-plugs-sockets.com/" target="_blank" rel="noopener">Plug Adapter Guide by Country</a>
+          <a class="resource-link" href="https://www.airalo.com/" target="_blank" rel="noopener">International eSIM (Airalo)</a>
+          <a class="resource-link" href="https://www.tripadvisor.com/TravelersChoice-Tipping" target="_blank" rel="noopener">Global Tipping Etiquette</a>
+        </div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-label">No. 04 · Family Matters</div>
+        <h3 class="resource-title">Traveling With Children</h3>
+        <p class="resource-desc">Considered recommendations for families navigating airports, time zones, and cultural differences.</p>
+        <div class="resource-links">
+          <a class="resource-link" href="https://www.tsa.gov/travel/special-procedures/traveling-children" target="_blank" rel="noopener">TSA Rules for Children</a>
+          <a class="resource-link" href="https://www.familyvacationcritic.com/" target="_blank" rel="noopener">Family Vacation Planning</a>
+          <a class="resource-link" href="https://healthychildren.org/English/safety-prevention/on-the-go/Pages/default.aspx" target="_blank" rel="noopener">Pediatric Travel Health (AAP)</a>
+          <a class="resource-link" href="https://www.faa.gov/travelers/fly_children" target="_blank" rel="noopener">Flying With Children (FAA)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" id="view-trip">
+    <div class="section-header">
+      <div class="section-eyebrow">Your Itinerary</div>
+      <h2 class="section-title">My Trip</h2>
+      <p class="section-dek">A summary of your preparations. Your progress is saved automatically in this browser.</p>
+    </div>
+
+    <div class="save-info-box">
+      <div class="save-info-icon">✓</div>
+      <div class="save-info-content">
+        <div class="save-info-title">Your trip is saved in this browser</div>
+        <div class="save-info-text">Everything you've entered — your destination, checkboxes, dates — is automatically saved to this device. You can close the tab and return anytime from the same browser, and your progress will be waiting.</div>
+      </div>
+    </div>
+
+    <div class="trip-summary">
+      <div class="trip-row"><span class="trip-label">Destination</span><span class="trip-value" id="summary-destination">—</span></div>
+      <div class="trip-row"><span class="trip-label">Departure</span><span class="trip-value" id="summary-date">—</span></div>
+      <div class="trip-row"><span class="trip-label">Length</span><span class="trip-value" id="summary-length">—</span></div>
+      <div class="trip-row"><span class="trip-label">Travelers</span><span class="trip-value" id="summary-family">—</span></div>
+      <div class="trip-row"><span class="trip-label">Tasks Complete</span><span class="trip-value" id="summary-progress">0 of 0</span></div>
+      <div class="trip-row"><span class="trip-label">Days Until Departure</span><span class="trip-value" id="summary-days">—</span></div>
+    </div>
+
+    <div class="backup-section">
+      <div class="backup-header">
+        <div class="backup-eyebrow">Extra Peace of Mind</div>
+        <h3 class="backup-title">Back up your trip</h3>
+        <p class="backup-desc">Want access on another device, or worried about losing your data? Download a small file with all your trip details. Drag it back anytime to restore — perfect for sharing with a spouse or saving alongside your travel documents.</p>
+      </div>
+      <div class="backup-buttons">
+        <button class="backup-btn" id="download-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Download My Trip
+        </button>
+        <button class="backup-btn" id="upload-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          Restore From File
+        </button>
+        <input type="file" id="upload-input" accept=".json,application/json" style="display:none;">
+      </div>
+      <p class="backup-fineprint">Downloads a small "passage-trip.json" file. Never uploaded anywhere — just saves to your computer.</p>
+    </div>
+
+    <div style="text-align: center;">
+      <button class="reset-btn" id="reset-btn">Start Over</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand">Passage</div>
+    <p class="footer-text">A considered companion for families traveling abroad. Always complimentary. Your trip data saves automatically to this browser — private to your device, never sent to any server. Use on another device? Download your trip and restore it there.</p>
+    <div class="footer-meta">Est. 2026 · Made for the thoughtful traveler</div>
+  </div>
+</div>
+
+<div class="save-indicator" id="save-indicator">✓ Progress saved to your browser</div>
+
+<script>
+  const countryInfo = {
+    'australia': { name: 'Australia', visa: 'U.S. citizens must obtain an Electronic Travel Authority (ETA) before arrival. Apply online.', advisoryUrl: 'https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Australia.html', cdcUrl: 'https://wwwnc.cdc.gov/travel/destinations/traveler/none/australia', healthNote: 'Routine vaccines recommended. Excellent healthcare. Note the long flight and time-zone change for children.', currency: 'Australian Dollar (AUD)', plugType: 'Type I (230V)' },
+    'costa-rica': { name: 'Costa Rica', visa: 'U.S. citizens may enter for stays up to 180 days visa-free.', advisoryUrl: 'https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/CostaRica.html', cdcUrl: 'https://wwwnc.cdc.gov/travel/destinations/traveler/none/costa-rica', healthNote: 'Hepatitis A and typhoid recommended. Consider yellow fever if visiting select areas.', currency: 'Costa Rican Colón (CRC)', plugType: 'Type A/B (same as U.S., 120V)' },
+    'france': { name: 'France', visa: 'U.S. citizens may enter the Schengen area for stays up to 90 days within a 180-day period visa-free.', advisoryUrl: 'https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/France.html', cdcUrl: 'https://wwwnc.cdc.gov/travel/destinations/traveler/none/france', healthNote: 'Routine vaccines recommended. No special vaccines required for France.', currency: 'Euro (€)', plugType: 'Type C/E (230V)' },
+    'germany': { name: 'Germany', visa: 'U.S. citizens may enter the Schengen area for stays up to 90 days within a 180-day period visa-free.', advisoryUrl: 'https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Germany.html', cdcUrl: 'https://wwwnc.cdc.gov/travel/destinations/traveler/none/germany', healthNote: 'Routine vaccines recommended. Excellent healthcare system.', currency: 'Euro (€)', plugType: 'Type C/F (230V)' },
+    'greece': { name: 'Greece', visa: 'U.S. citizens may enter the Schengen area for stays up to 90 days within a 180-day period visa-free.', advisoryUrl: 'https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Greece.html', cdcUrl: 'https://wwwnc.cdc.gov/travel/destinations/traveler/none/greece', healthNote: 'Routine vaccines recommended. Consider hepatitis A for all travelers.', currency: 'Euro (€)', plugType: 'Type C/F (230V)' },
+    'ireland': { name: 'Ireland', visa: 'U.S. citizens may enter visa-free for stays up to 90 days as a tourist.', advisoryUrl: 'https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Ireland.html', cdcUrl: 'https://wwwnc.cdc.gov/travel/destinations/traveler/none/ireland', healthNote: 'Routine vaccines recommended. Excellent healthcare system.', currency: 'Euro (€)', plugType: 'Type G (230V, same as UK)' },
+    'italy': { name: 'Italy', visa: 'U.S. citizens may enter the Schengen area for stays up to 90 days within a 180-day period visa-free.', advisoryUrl: 'https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Italy.html', cdcUrl: 'https://wwwnc.cdc.gov/travel/destinations/traveler/none/italy', healthNote: 'Routine vaccines recommended. Consider hepatitis A for all travelers.', currency: 'Euro (€)', plugType: 'Type C/F/L (230V)' },
+    'japan': { name: 'Japan', visa: 'U.S. citizens may enter Japan visa-free for stays up to 90 days as a tourist.', advisoryUrl: 'https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Japan.html', cdcUrl: 'https://wwwnc.cdc.gov/travel/destinations/traveler/none/japan', healthNote: 'Routine vaccines should be up to date. Consider Japanese encephalitis for extended rural stays.', currency: 'Japanese Yen (¥)', plugType: 'Type A/B (same as U.S., but 100V)' },
+    'mexico': { name: 'Mexico', visa: 'U.S. citizens may enter for up to 180 days with a tourist permit (FMM) obtained on arrival.', advisoryUrl: 'https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Mexico.html', cdcUrl: 'https://wwwnc.cdc.gov/travel/destinations/traveler/none/mexico', healthNote: 'Hepatitis A and typhoid recommended. Be cautious with food and water.', currency: 'Mexican Peso (MXN)', plugType: 'Type A/B (same as U.S., 127V)' },
+    'portugal': { name: 'Portugal', visa: 'U.S. citizens may enter the Schengen area for stays up to 90 days within a 180-day period visa-free.', advisoryUrl: 'https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Portugal.html', cdcUrl: 'https://wwwnc.cdc.gov/travel/destinations/traveler/none/portugal', healthNote: 'Routine vaccines recommended. Excellent healthcare system.', currency: 'Euro (€)', plugType: 'Type C/F (230V)' },
+    'singapore': { name: 'Singapore', visa: 'U.S. citizens may enter visa-free for stays up to 90 days as a tourist.', advisoryUrl: 'https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Singapore.html', cdcUrl: 'https://wwwnc.cdc.gov/travel/destinations/traveler/none/singapore', healthNote: 'Routine vaccines recommended. Excellent healthcare. Very strict laws — review local regulations.', currency: 'Singapore Dollar (SGD)', plugType: 'Type G (230V)' },
+    'spain': { name: 'Spain', visa: 'U.S. citizens may enter the Schengen area for stays up to 90 days within a 180-day period visa-free.', advisoryUrl: 'https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Spain.html', cdcUrl: 'https://wwwnc.cdc.gov/travel/destinations/traveler/none/spain', healthNote: 'Routine vaccines recommended. Excellent healthcare system.', currency: 'Euro (€)', plugType: 'Type C/F (230V)' },
+    'thailand': { name: 'Thailand', visa: 'U.S. citizens may enter visa-free for stays up to 60 days as a tourist.', advisoryUrl: 'https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Thailand.html', cdcUrl: 'https://wwwnc.cdc.gov/travel/destinations/traveler/none/thailand', healthNote: 'Hepatitis A and typhoid strongly recommended. Consider Japanese encephalitis for rural travel. Malaria in border regions.', currency: 'Thai Baht (THB)', plugType: 'Type A/B/C (220V)' },
+    'uk': { name: 'United Kingdom', visa: 'U.S. citizens may enter visa-free for stays up to 6 months as a tourist.', advisoryUrl: 'https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/UnitedKingdom.html', cdcUrl: 'https://wwwnc.cdc.gov/travel/destinations/traveler/none/united-kingdom', healthNote: 'Routine vaccines recommended. Excellent healthcare system.', currency: 'British Pound (£)', plugType: 'Type G (230V)' },
+    'other': { name: 'your destination', visa: 'Visa requirements vary by country. Check the State Department advisory page for your specific destination.', advisoryUrl: 'https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html', cdcUrl: 'https://wwwnc.cdc.gov/travel/destinations/list', healthNote: 'Check CDC destination health recommendations for your specific country. Routine vaccines should be up to date.', currency: 'varies by country', plugType: 'varies by country — check the plug adapter guide' }
+  };
+
+  const checklists = {
+    1: { title: 'Foundations', meta: 'Three Months Prior', items: [
+      { id: 'passport-valid', title: 'Confirm passport validity', note: 'Most countries require validity at least six months beyond your return date. Children\'s passports expire sooner than adult passports — verify each one.', linkText: 'Renew a passport', linkUrl: 'https://travel.state.gov/content/travel/en/passports.html' },
+      { id: 'visa-check', title: 'Review visa requirements', dynamic: 'visa' },
+      { id: 'book-flights', title: 'Book flights', note: 'Booking 2–3 months in advance often yields the best fares for international travel with family.' },
+      { id: 'book-lodging', title: 'Secure lodging', note: 'Consider family-friendly rentals with kitchens for longer stays. Confirm cancellation policies.' }
+    ]},
+    2: { title: 'The Details', meta: 'Four Weeks Prior', items: [
+      { id: 'vaccines', title: 'Schedule recommended vaccinations', dynamic: 'health' },
+      { id: 'insurance', title: 'Purchase travel insurance', note: 'A comprehensive policy should cover medical emergencies, trip cancellation, lost baggage, and evacuation — particularly important when traveling with children.', linkText: 'Compare policies', linkUrl: 'https://www.squaremouth.com/' },
+      { id: 'bank-notify', title: 'Notify your bank and credit cards', note: 'Travel alerts prevent fraud holds. Confirm which cards have no foreign transaction fees.' },
+      { id: 'phone-plan', title: 'Arrange international phone plan', note: 'An eSIM is often more economical than your carrier\'s international plan and easier to activate on arrival.', linkText: 'Compare eSIM providers', linkUrl: 'https://www.airalo.com/' },
+      { id: 'step-enroll', title: 'Enroll in STEP program', note: 'The Smart Traveler Enrollment Program lets the U.S. government contact you in emergencies abroad.', linkText: 'Enroll in STEP', linkUrl: 'https://step.state.gov/' },
+      { id: 'prescriptions', title: 'Refill prescriptions', note: 'Request a 30-day supply beyond your trip length. Carry medications in original containers with labels.' }
+    ]},
+    3: { title: 'Final Touches', meta: 'One Week Prior', items: [
+      { id: 'copies', title: 'Make copies of important documents', note: 'Keep digital copies of passports, insurance, and ID in secure cloud storage. Leave copies with a trusted contact at home.' },
+      { id: 'currency', title: 'Exchange a small amount of local currency', dynamic: 'currency', linkText: 'XE Currency Converter', linkUrl: 'https://www.xe.com/currencyconverter/' },
+      { id: 'adapters', title: 'Pack plug adapters', dynamic: 'adapter', linkText: 'Plug adapter guide', linkUrl: 'https://www.power-plugs-sockets.com/' },
+      { id: 'packing-list', title: 'Create family packing list', note: 'Check weather forecast for your destination. Pack one outfit in carry-on in case checked bags are delayed.' },
+      { id: 'child-entertainment', title: 'Prepare child entertainment for travel', note: 'Download movies, games, and audiobooks. Pack headphones, snacks, and a comfort item for long flights.' },
+      { id: 'home-prep', title: 'Prepare home for absence', note: 'Arrange mail holds, plant care, and pet care. Set lights on timers. Notify a neighbor.' }
+    ]},
+    4: { title: 'Departure', meta: 'The Day Itself', items: [
+      { id: 'passport-pack', title: 'Pack passports and ID', note: 'Keep them in a carry-on that stays with you — never in checked luggage.' },
+      { id: 'arrive-early', title: 'Arrive at airport 3 hours early', note: 'International flights require extra time for check-in, security, and customs, especially with children.' },
+      { id: 'snacks-water', title: 'Pack snacks and empty water bottles', note: 'Fill water bottles after security. Snacks prevent meltdowns during delays.' },
+      { id: 'phone-charged', title: 'Fully charge phones and devices', note: 'Bring a portable battery pack. International adapters may not be available immediately on arrival.' },
+      { id: 'enjoy', title: 'Take a breath and enjoy', note: 'You\'re prepared. The journey begins now.' }
+    ]}
+  };
+
+  const STORAGE_KEY = 'passage_trip_data_v1';
+  const WELCOME_KEY = 'passage_welcome_seen';
+
+  let state = {
+    destination: 'japan',
+    departDate: '',
+    tripLength: '1–2 weeks',
+    familySize: '2 adults, 2 children',
+    currentStage: 1,
+    checkedItems: {}
+  };
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      showSaveIndicator();
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      const data = localStorage.getItem(STORAGE_KEY);
+      if (data) state = Object.assign(state, JSON.parse(data));
+    } catch (e) {}
+  }
+  function showSaveIndicator() {
+    const el = document.getElementById('save-indicator');
+    el.classList.add('show');
+    clearTimeout(window._saveTimer);
+    window._saveTimer = setTimeout(() => el.classList.remove('show'), 2000);
+  }
+
+  function renderChecklist() {
+    const stage = checklists[state.currentStage];
+    const country = countryInfo[state.destination];
+    const container = document.getElementById('checklist-container');
+    const romans = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV' };
+
+    let html = `<div class="chapter-head"><div class="chapter-num">${romans[state.currentStage]}</div><div class="chapter-title">${stage.title}</div><div class="chapter-meta">${stage.meta}</div></div>`;
+
+    stage.items.forEach(item => {
+      const checked = state.checkedItems[item.id] ? 'checked' : '';
+      let note = item.note;
+      let linkUrl = item.linkUrl;
+      let linkText = item.linkText;
+      if (item.dynamic === 'visa') { note = `For ${country.name}: ${country.visa}`; linkText = 'Check State Department'; linkUrl = country.advisoryUrl; }
+      if (item.dynamic === 'health') { note = `For ${country.name}: ${country.healthNote}`; linkText = 'CDC Travel Health'; linkUrl = country.cdcUrl; }
+      if (item.dynamic === 'currency') { note = `The local currency in ${country.name} is ${country.currency}. Consider a small amount of cash for arrival expenses.`; }
+      if (item.dynamic === 'adapter') { note = `${country.name} uses ${country.plugType} plugs. Bring the right adapters for your devices.`; }
+      html += `<div class="check-item ${checked}" data-id="${item.id}"><div class="check-box"></div><div class="check-content"><div class="check-title">${item.title}</div>${note ? `<div class="check-note">${note}</div>` : ''}${linkText && linkUrl ? `<a class="check-link" href="${linkUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${linkText} →</a>` : ''}</div></div>`;
+    });
+
+    container.innerHTML = html;
+    container.querySelectorAll('.check-item').forEach(el => {
+      el.addEventListener('click', () => {
+        const id = el.dataset.id;
+        state.checkedItems[id] = !state.checkedItems[id];
+        el.classList.toggle('checked');
+        save();
+        updateProgress();
+      });
+    });
+  }
+
+  function updateProgress() {
+    let total = 0, done = 0;
+    Object.values(checklists).forEach(s => s.items.forEach(i => { total++; if (state.checkedItems[i.id]) done++; }));
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    document.getElementById('progress-count').textContent = `${done} of ${total}`;
+    document.getElementById('progress-bar').style.width = pct + '%';
+
+    if (state.departDate) {
+      const diffDays = Math.ceil((new Date(state.departDate) - new Date()) / 86400000);
+      document.getElementById('days-until').textContent = diffDays > 0 ? diffDays : '0';
+    } else {
+      document.getElementById('days-until').textContent = '—';
+    }
+
+    document.querySelectorAll('.stage').forEach(st => {
+      const stageNum = parseInt(st.dataset.stage);
+      const allDone = checklists[stageNum].items.every(i => state.checkedItems[i.id]);
+      st.classList.toggle('done', allDone && stageNum !== state.currentStage);
+    });
+
+    updateTripSummary();
+  }
+
+  function updateTripSummary() {
+    document.getElementById('summary-destination').textContent = countryInfo[state.destination].name === 'your destination' ? 'Other (general guidance)' : countryInfo[state.destination].name;
+    document.getElementById('summary-date').textContent = state.departDate || '—';
+    document.getElementById('summary-length').textContent = state.tripLength;
+    document.getElementById('summary-family').textContent = state.familySize;
+    let total = 0, done = 0;
+    Object.values(checklists).forEach(s => s.items.forEach(i => { total++; if (state.checkedItems[i.id]) done++; }));
+    document.getElementById('summary-progress').textContent = `${done} of ${total}`;
+    document.getElementById('summary-days').textContent = document.getElementById('days-until').textContent;
+  }
+
+  function switchView(view) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + view).classList.add('active');
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
+    if (view === 'trip') updateTripSummary();
+  }
+
+  function switchStage(stage) {
+    state.currentStage = stage;
+    document.querySelectorAll('.stage').forEach(s => s.classList.toggle('active', parseInt(s.dataset.stage) === stage));
+    save();
+    renderChecklist();
+    updateProgress();
+  }
+
+  function updateOtherBanner() {
+    const banner = document.getElementById('other-banner');
+    if (state.destination === 'other') banner.classList.add('show');
+    else banner.classList.remove('show');
+  }
+
+  // INIT
+  load();
+
+  document.getElementById('destination').value = state.destination;
+  document.getElementById('depart-date').value = state.departDate;
+  document.getElementById('trip-length').value = state.tripLength;
+  document.getElementById('family-size').value = state.familySize;
+
+  document.getElementById('destination').addEventListener('change', e => {
+    state.destination = e.target.value;
+    save();
+    updateOtherBanner();
+    renderChecklist();
+    updateTripSummary();
+  });
+  document.getElementById('depart-date').addEventListener('change', e => { state.departDate = e.target.value; save(); updateProgress(); });
+  document.getElementById('trip-length').addEventListener('change', e => { state.tripLength = e.target.value; save(); updateTripSummary(); });
+  document.getElementById('family-size').addEventListener('change', e => { state.familySize = e.target.value; save(); updateTripSummary(); });
+
+  document.querySelectorAll('.nav-tab').forEach(t => t.addEventListener('click', () => switchView(t.dataset.view)));
+  document.querySelectorAll('.stage').forEach(s => s.addEventListener('click', () => switchStage(parseInt(s.dataset.stage))));
+
+  // Welcome banner
+  if (!localStorage.getItem(WELCOME_KEY)) {
+    document.getElementById('welcome-banner').style.display = 'flex';
+  }
+  document.getElementById('welcome-dismiss').addEventListener('click', () => {
+    localStorage.setItem(WELCOME_KEY, '1');
+    const banner = document.getElementById('welcome-banner');
+    banner.style.animation = 'slideDown 0.3s ease-out reverse';
+    setTimeout(() => { banner.style.display = 'none'; }, 280);
+  });
+
+  // Reset
+  document.getElementById('reset-btn').addEventListener('click', () => {
+    if (confirm('Start over? This will clear all your saved progress.')) {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(WELCOME_KEY);
+      location.reload();
+    }
+  });
+
+  // Download
+  document.getElementById('download-btn').addEventListener('click', () => {
+    const exportData = { app: 'Passage', version: 1, exportedAt: new Date().toISOString(), trip: state };
+    const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    const dest = (countryInfo[state.destination].name || 'trip').toLowerCase().replace(/\s+/g, '-');
+    a.download = `passage-trip-${dest}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  // Upload
+  document.getElementById('upload-btn').addEventListener('click', () => document.getElementById('upload-input').click());
+  document.getElementById('upload-input').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (!parsed.trip || parsed.app !== 'Passage') {
+          alert('This doesn\'t look like a Passage trip file. Please check the file and try again.');
+          return;
+        }
+        if (!confirm('Restore this trip? Your current progress will be replaced.')) return;
+        state = Object.assign(state, parsed.trip);
+        save();
+        location.reload();
+      } catch (err) {
+        alert('Could not read this file. Please make sure it\'s a valid Passage trip file.');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  renderChecklist();
+  updateProgress();
+  updateOtherBanner();
+  document.querySelectorAll('.stage').forEach(s => s.classList.toggle('active', parseInt(s.dataset.stage) === state.currentStage));
+</script>
+</body>
+</html>
